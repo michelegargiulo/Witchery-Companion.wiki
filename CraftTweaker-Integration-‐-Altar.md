@@ -91,6 +91,7 @@ void Altar.unregisterWitcheryPowerSource(IOreDictEntry oreDictEntry)
 ```
 
 ## Examples
+### Add oreAmber as a valid Altar Power Source, except Thaumcraft Amber Ore. Also Dirt is no longer a Power Source
 ```
 import mods.smokeythebandicoot.witcherycompanion.Altar;
 
