@@ -26,6 +26,7 @@ boolean Cauldron.isHeatSource(IBlockState state)
 ```
 
 ## Examples
+### Unregister fire as a heat source, and register Lava Source blocks as a valid one
 ```
 import mods.smokeythebandicoot.witcherycompanion.Cauldron;
 
