@@ -1,0 +1,32 @@
+## Introduction
+The CraftTweaker integration for the Witch's Cauldron allows modpack makers to specify blockstates that act as a heat source for the Witch's Cauldron.
+By default, the only block that acts as a Heat source is FIRE
+
+
+## Usage
+```
+# Import
+import mods.smokeythebandicoot.witcherycompanion.Cauldron;
+
+# Methods
+# Registers a new blockstate as a Cauldron heat source
+void Cauldron.registerHeatSourceBlockstate(crafttweaker.api.block.IBlockState blockstate)
+
+# Registers a new block as a Cauldron heat source
+void Cauldron.registerHeatSourceBlock(crafttweaker.api.block.IBlock block)
+
+# Removes a blockstate as a Cauldron heat source
+void Cauldron.removeHeatSourceBlockstate(crafttweaker.api.block.IBlockState blockstate)
+
+# Removes a block as a Cauldron heat source
+void Cauldron.removeHeatSourceBlock(crafttweaker.api.block.IBlock block)
+```
+
+## Examples
+```
+import mods.smokeythebandicoot.witcherycompanion.Cauldron;
+
+# Fire can no longer be used as a heat source
+Cauldron.removeHeatSourceBlock(<minecraft:fire>);
+
+```
