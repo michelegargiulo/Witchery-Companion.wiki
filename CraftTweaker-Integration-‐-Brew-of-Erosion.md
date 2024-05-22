@@ -6,6 +6,9 @@ The Brew performs an operation on a sphere of blocks centered on the impact. It 
 - Otherwise, if the block is destroyable, it replaces it with air (no drops are spawned)
 - Otherwise, the block is ignored
 This means that the list of mineable blocks takes precedence over destroyable blocks, and if a block is in both mineable list and destroyable list it will be mined, not destroyed
+NOTE: by default destroyList is a BLACKLIST containing only BEDROCK and WITCHERY BARRIER, while mineList is a WHITELIST contanining only OBSIDIAN.
+This is to mimic default Witchery behavior, where all blocks except bedrock and barrier are destroyed, except obsidian that is mined.
+
 
 ## Usage
 ```
