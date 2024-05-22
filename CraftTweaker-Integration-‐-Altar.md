@@ -1,5 +1,6 @@
-# Altar Integration
 Altar CraftTweaker integration allows modpack makers to specify which blocks contribute to Altar Power, by how much and their limit.
+
+## Usage
 ```
 # Import
 import mods.smokeythebandicoot.witcherycompanion.Altar;
@@ -23,6 +24,6 @@ void Altar.unregisterPowerSource(IOreDictEntry oreDictEntry)
 void Altar.unregisterWitcheryPowerSource(IOreDictEntry oreDictEntry)
 ```
 
-## Script Examples
+## Examples
 ```
 ```
