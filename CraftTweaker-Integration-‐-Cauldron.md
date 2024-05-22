@@ -20,6 +20,9 @@ void Cauldron.removeHeatSourceBlockstate(crafttweaker.api.block.IBlockState bloc
 
 # Removes a block as a Cauldron heat source
 void Cauldron.removeHeatSourceBlock(crafttweaker.api.block.IBlock block)
+
+# Returns true if the "state" blockstate is a valid heat source for the cauldron
+boolean Cauldron.isHeatSource(IBlockState state)
 ```
 
 ## Examples
