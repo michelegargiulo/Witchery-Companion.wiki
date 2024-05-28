@@ -76,21 +76,21 @@ Any block that inherits from BlockFlower, 2, 4
 import mods.smokeythebandicoot.witcherycompanion.Altar;
 
 # Methods
-# [Void] Registers a new custom Power Source
+# [void] Registers a new custom Power Source
 Altar.registerPowerSource(IBlock iBlock, int factor, int limit)
 
-# [Void] Registers a new custom Power Source by oreDict")
+# [void] Registers a new custom Power Source by oreDict")
 Altar.registerPowerSource(IOreDictEntry oreDictEntry, int factor, int limit)
 
-# [Void] Unregisters a previously-registered custom Power Source")
+# [void] Unregisters a previously-registered custom Power Source")
 void Altar.unregisterPowerSource(IBlock iBlock)
 
-# [Void] Unregisters a previously-registered custom Power Source by oreDict")
+# [void] Unregisters a previously-registered custom Power Source by oreDict")
 Altar.unregisterPowerSource(IOreDictEntry oreDictEntry)
 
-# [Void] Unregisters a default Witchery Power Source. Since this is applied at the end, always wins on custom power sources") Altar.unregisterWitcheryPowerSource(IBlock iBlock)
+# [void] Unregisters a default Witchery Power Source. Since this is applied at the end, always wins on custom power sources") Altar.unregisterWitcheryPowerSource(IBlock iBlock)
 
-# [Void] Unregisters a default Witchery Power Source by oreDict. Since this is applied at the end, always wins on custom power sources")
+# [void] Unregisters a default Witchery Power Source by oreDict. Since this is applied at the end, always wins on custom power sources")
 Altar.unregisterWitcheryPowerSource(IOreDictEntry oreDictEntry)
 ```
 
