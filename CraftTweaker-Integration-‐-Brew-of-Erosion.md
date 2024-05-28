@@ -16,44 +16,44 @@ This is to mimic default Witchery behavior, where all blocks except bedrock and 
 import mods.smokeythebandicoot.witcherycompanion.BrewOfErosion
 
 # Methods
-# Returns true if the current list of mineable blocks is a Whitelist 
-boolean BrewOfErosion.isMineWhiteList()
+# [boolean] Returns true if the current list of mineable blocks is a Whitelist 
+BrewOfErosion.isMineWhiteList()
 
-# Used to invert the condition of the mineable blocks list. true = whitelist, false = blacklist
-void BrewOfErosion.setMineWhiteList(boolean isWhitelist)
+# [void] Used to invert the condition of the mineable blocks list. true = whitelist, false = blacklist
+BrewOfErosion.setMineWhiteList(boolean isWhitelist)
 
-# Returns true if the current list of destroyable blocks is a Whitelist
-boolean BrewOfErosion.isDestroyWhitelist()
+# [boolean] Returns true if the current list of destroyable blocks is a Whitelist
+BrewOfErosion.isDestroyWhitelist()
 
-# Used to invert the condition of the destroyable blocks list. true = whitelist, false = blacklist
-void BrewOfErosion.setDestroyWhitelist(boolean isWhitelist)
+# [void] Used to invert the condition of the destroyable blocks list. true = whitelist, false = blacklist
+BrewOfErosion.setDestroyWhitelist(boolean isWhitelist)
 
-# Sets a maximum harvest level that the brew can mine/destroy. Returns the previous max harvest level value
-int BrewOfErosion.setMaxHarvestLevel(int newLevel)
+# [int] Sets a maximum harvest level that the brew can mine/destroy. Returns the previous max harvest level value
+BrewOfErosion.setMaxHarvestLevel(int newLevel)
 
-# Returns the maximum harvest level that the brew can mine/destroy
-int BrewOfErosion.getMaximumHarvestLevel()
+# [int] Returns the maximum harvest level that the brew can mine/destroy
+BrewOfErosion.getMaximumHarvestLevel()
 
-# Returns true if the target blockstate can either be destroyed or mined
-boolean BrewOfErosion.canAffect(IBlockState iBlockState)
+# [boolean] Returns true if the target blockstate can either be destroyed or mined
+BrewOfErosion.canAffect(IBlockState iBlockState)
 
-# Returns true if the blockstate can be destroyed by the brew
-boolean BrewOfErosion.canMine(IBlockState iBlockState)
+# [boolean] Returns true if the blockstate can be destroyed by the brew
+BrewOfErosion.canMine(IBlockState iBlockState)
 
-# Returns true if the blockstate can be destroyed by the brew
-boolean BrewOfErosion.canDestroy(IBlockState iBlockState)
+# [boolean] Returns true if the blockstate can be destroyed by the brew
+BrewOfErosion.canDestroy(IBlockState iBlockState)
 
-# Registers a new blockstate into the mineable blockstate list. Returns false if blockstate was already there
-boolean BrewOfErosion.registerMineable(IBlockState iBlockState)
+# [boolean] Registers a new blockstate into the mineable blockstate list. Returns false if blockstate was already there
+BrewOfErosion.registerMineable(IBlockState iBlockState)
 
-# Un-registers a new blockstate from the mineable blocks list. Returns false if blockstate was not there
-boolean BrewOfErosion.unregisterMineable(IBlockState iBlockState)
+# [boolean] Un-registers a new blockstate from the mineable blocks list. Returns false if blockstate was not there
+BrewOfErosion.unregisterMineable(IBlockState iBlockState)
 
-# Registers a new blockstate into the mineable blockstate list. Returns false if blockstate was already there
-boolean BrewOfErosion.registerDestroyable(IBlockState iBlockState)
+# [boolean] Registers a new blockstate into the mineable blockstate list. Returns false if blockstate was already there
+BrewOfErosion.registerDestroyable(IBlockState iBlockState)
 
-# Un-registers a new blockstate from the mineable blocks list. Returns false if blockstate was not there
-boolean BrewOfErosion.unregisterDestroyable(IBlockState iBlockState)
+# [boolean] Un-registers a new blockstate from the mineable blocks list. Returns false if blockstate was not there
+BrewOfErosion.unregisterDestroyable(IBlockState iBlockState)
 ```
 
 
