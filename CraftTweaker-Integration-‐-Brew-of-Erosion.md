@@ -1,6 +1,7 @@
+## Introduction
 The Brew of Erosion CraftTweaker integration allows modpack makers to specify which blocks can be mined, destroyed or ignored by the brew. This can be used to make the BoE more useful by mining ores instead of destroying them, or to stop progression exploits for expert packs, for example ignoring obsidian instead of harvesting it.
 
-## Introduction
+## Important Note
 The Brew performs an operation on a sphere of blocks centered on the impact. It scans nearby blocks, gets their blockstates and decides what to do. It performs the following checks, in this specific order:
 - If the block is mineable, it mines it (mines the block, spawning its drops as item entities)
 - Otherwise, if the block is destroyable, it replaces it with air (no drops are spawned)
