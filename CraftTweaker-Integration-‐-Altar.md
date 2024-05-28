@@ -1,7 +1,7 @@
 ## Introduction
 The Crafttweaker integration for the Altar allows modpack makers to specify which blocks contribute to Altar Power, by how much and their limit.
 
-## Important Note
+## Important Notes
 Witchery Altar scans for surrounding blocks, looking for ones that are specified as Power Source. The Altar **does not** differentiate between the blockstates of each block. This means that all the blocks that have the same registry name but different meta, will count towards the same limit.
 For example, the altar cannot distinguish the various colors of wool, and will be considered the same block.
 
