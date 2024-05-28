@@ -1,5 +1,9 @@
-## Introducion
+## Introduction
 The Crafttweaker integration for the Altar allows modpack makers to specify which blocks contribute to Altar Power, by how much and their limit.
+
+## Important Note
+Witchery Altar scans for surrounding blocks, looking for ones that are specified as Power Source. The Altar **does not** differentiate between the blockstates of each block. This means that all the blocks that have the same registry name but different meta, will count towards the same limit.
+For example, the altar cannot distinguish the various colors of wool, and will be considered the same block.
 
 ## Pre-added blocks
 Witchery adds by itself a few blocks or oredicts that give Altar power. 
@@ -62,7 +66,7 @@ Alder Log, 3, 100
 Hawthorn Log, 3, 100
 
 # Generic
-Any block that inherits from BlockFlower, 2, 4
+Any block that inherits from BlockCrop, 2, 4
 Any block that inherits from BlockFlower, 2, 4
 ```
 
@@ -72,22 +76,22 @@ Any block that inherits from BlockFlower, 2, 4
 import mods.smokeythebandicoot.witcherycompanion.Altar;
 
 # Methods
-# Registers a new custom Power Source
-void Altar.registerPowerSource(IBlock iBlock, int factor, int limit)
+# [Void] Registers a new custom Power Source
+Altar.registerPowerSource(IBlock iBlock, int factor, int limit)
 
-# Registers a new custom Power Source by oreDict")
-void Altar.registerPowerSource(IOreDictEntry oreDictEntry, int factor, int limit)
+# [Void] Registers a new custom Power Source by oreDict")
+Altar.registerPowerSource(IOreDictEntry oreDictEntry, int factor, int limit)
 
-# Unregisters a previously-registered custom Power Source")
+# [Void] Unregisters a previously-registered custom Power Source")
 void Altar.unregisterPowerSource(IBlock iBlock)
 
-# Unregisters a previously-registered custom Power Source by oreDict")
-void Altar.unregisterPowerSource(IOreDictEntry oreDictEntry)
+# [Void] Unregisters a previously-registered custom Power Source by oreDict")
+Altar.unregisterPowerSource(IOreDictEntry oreDictEntry)
 
-# Unregisters a default Witchery Power Source. Since this is applied at the end, always wins on custom power sources") void Altar.unregisterWitcheryPowerSource(IBlock iBlock)
+# [Void] Unregisters a default Witchery Power Source. Since this is applied at the end, always wins on custom power sources") Altar.unregisterWitcheryPowerSource(IBlock iBlock)
 
-# Unregisters a default Witchery Power Source by oreDict. Since this is applied at the end, always wins on custom power sources")
-void Altar.unregisterWitcheryPowerSource(IOreDictEntry oreDictEntry)
+# [Void] Unregisters a default Witchery Power Source by oreDict. Since this is applied at the end, always wins on custom power sources")
+Altar.unregisterWitcheryPowerSource(IOreDictEntry oreDictEntry)
 ```
 
 ## Examples
