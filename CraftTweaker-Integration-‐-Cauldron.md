@@ -31,7 +31,7 @@ Cauldron.isHeatSource(IBlockState state)
 import mods.smokeythebandicoot.witcherycompanion.Cauldron;
 
 # Fire can no longer be used as a heat source
-Cauldron.removeHeatSourceBlock(<minecraft:fire>);
+Cauldron.removeHeatSourceBlock(<blockstate:minecraft:fire>.getBlock());
 
 # Lava source block is now a valid heat source
 Cauldron.registerHeatSourceBlock(<minecraft:lava_still>);
