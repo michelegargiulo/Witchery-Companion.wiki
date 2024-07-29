@@ -40,7 +40,7 @@ Create a new Mixin class, targeting the target class. Make sure your Mixin class
 4) implements the ICursableDispersal interface
 
 Decide where to place the trigger (up to you to decide) and create a new Mixin to inject the trigger. This is usually done using an `@Inject` somewhere in the code that activates the block in some way. Better if you use `RETURN` or `TAIL` injection points. Remember that you can use multiple Mixins to achieve this, it does not matter, and you can use `ordinal` to be more specific with the Mixin injection point.
-Keep in mind that this scenario is exactly what I had to do to implement this behaviour on Vanilla triggers, so for examples just take a look at the package where I effectively implemented those: 
+Keep in mind that this scenario is exactly what I had to do to implement this behaviour on Vanilla triggers, so for examples just take a look at the package where I effectively implemented those: https://github.com/michelegargiulo/Witchery-Companion/tree/master/src/main/java/com/smokeythebandicoot/witcherycompanion/mixins_early/minecraft/block
 
 ### For all implementations
 The `TileEntityCursedTrigger` should be destroyed when the block is destroyed. This means that you should write/override/mixin into code to check for when the block has been broken and remove the attached `TileEntityCursedTrigger`. Usually, writing/overriding/mixin' the `breakBlock` function is enough. Again, check my implementations
