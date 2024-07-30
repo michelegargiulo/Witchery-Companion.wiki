@@ -61,7 +61,7 @@ The `TileEntity` should implement the `IProxedCursedTrigger` interface, that con
 4. `@Override` the `setInnerTrigger` method to set the value of the field to the passed value. This is needed to dispose the trigger when it runs out of applicable curses
 5. Modify (or `@Inject`, if using Mixins) the `readFromNBT` function so that it calls at some point the `readTriggerFromNBT` function
 6. Modify (or `@Inject`, if using Mixins) the `writeToNBT` function so that it calls at some point the `writeTriggerToNBT` function
-An example of injecting such code in the `TileEntityChest` vanilla class is here: 
+An example of injecting such code in the `TileEntityChest` vanilla class is here: https://github.com/michelegargiulo/Witchery-Companion/blob/master/src/main/java/com/smokeythebandicoot/witcherycompanion/mixins_early/minecraft/tileentity/TileEntityChestMixin.java
 Well, that's all. Remember to return `true` in the `hasTileEntity(IBlockstate)` function in your block class.
 Now, the Triggered Dispersal will see that there's an existing TileEntity in the block position, will check if it is an instance of `IProxedCursedTrigger` and will communicate with it accordingly, setting up or updating curses.
 Your block should not call the `onTrigger(World, BlockPos, Entity)` function of the `ICursableTrigger` interface, but it should use the `World` and `BlockPos` objects to retrieve the TileEntity at `getEffectivePos`, cast it to `IProxedCursedTrigger` and call the `onTrigger(Entity)` function instead
