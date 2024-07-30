@@ -1,29 +1,30 @@
-## Introduction
+# Introduction
 Witchery and Witchery:Resurrected introduce a game mechanic called brewing. Players can create their brews with different effects, from potions to curses. Depending on the (final) ingredient(s) used, such brews can be applied in different ways. For example, they can be drank or splashed. Those are called dispersals. One such dispersal, is triggered dispersal. It allows the player to throw the brew on some specific blocks, such as doors, trapdoors, fence gates, buttons, levers and pressure plates. On impact, those blocks will store the brew's effects and when an entity interacts with it, the entity receives the effect. So the effect is dormant until the block activation triggers it upon the activator entity.
 
 **This feature is EXPERIMENTAL. I did not find any instability, but more testing is needed. Report bugs**
 
-## Problem
+# Problem
 In W:R, this dispersal is fundamentally broken:
 1. It does not work and leads to crashes when the trigger activates. 
 2. It breaks rendering on affected blocks, effectively making the trigger unusable
 3. It replaces the trigger block with its own version. Intention was to mimic the block's appearance and functionality, attaching the trigger behaviour to them. But this approach causes mods like WAILA or The One Probe to show that the block, despite its appearance and display name being exactly the same, belonged to Witchery, revealing the presence of a trigger
 4. It works on a very limited set of Vanilla and Witchery blocks (Wooden and Stone pressure plates, wooden doors, wooden and stone buttons)
 
-## Solution
-Witchery:Companion hooks into Witchery and replaces the entire Triggered Dispersal system with its own. The new system dynamically attaches the Trigger behaviour to suitable (but still code-defined) blocks. This approach is much more expandable and maintainable, and opens to third-party developers the possibility to add their own triggers
+# Solution
+Witchery:Companion hooks into Witchery and replaces the entire Triggered Dispersal system with its own. The new system dynamically attaches the Trigger behaviour to suitable (but still code-defined) blocks. This approach is much more expandable and maintainable, and opens to third-party developers the possibility to add their own triggers, even for blocks that have a TileEntity attached to them
 
-## For modpack makers
+# For modpack makers
 While the current state of Triggered Dispersal in W:R is pretty much an early WIP, Witchery: Companion gives the possibility to disable this addition in the config file, under the Brews section. Behaviour with this patch disabled has not been tested extensively, but, as said, W:R behaviour already leads to crashes anyway. Recommended to keep this patch on.
 
-## For modders
+# For modders
 Witchery: Companion exposes as API that allows modders to introduce Triggered Dispersal behaviour on their blocks.
 It is not necessary to use the API on blocks that inherit from Vanilla triggers (BlockBasePressurePlate, BlockDoor, BlockLever, BlockButton, etc..) as they are automatically recognized as valid triggers.
 Such cases will work automatically, *unless they change activation behavior* (override functions like onBlockActivated without calling super). In this case, the block is still recognized as a valid trigger, but the brew won't ever be triggered.
 
-### Pre-requisites
-Your block must not already contain a TileEntity at the `getEffectivePos` location, as Companion tries to place a TileEntity there. More info about `getEffectivePos` later.
+## Pre-requisites
+~Your block must not already contain a TileEntity at the `getEffectivePos` location, as Companion tries to place a TileEntity there. More info about `getEffectivePos` later.~ - no longer a limitation. Se the TileEntity section for more details
 
+## If your block does NOT contain a TileEntity
 ### If your block does not inherit from vanilla triggers
 Simply implement the `ICursableTrigger` interface. Default implementation of its methods is fine, no need to override, unless your block is composed of multiple blocks, like Doors or Beds. In that case, `@Override` the `BlockPos getEffectivePos(World world, BlockPos pos)` and point to the block that should effectively hold the information about the curses (the TileEntity will be created and checked for in the BlockPos returned by this function). For example, a typical implementation for doors is to first retrieve the `IBlockState` of the door using the provided World and BlockPos objects, then check if the hit `BlockDoor` is the top half or the bottom half. Similar to how Vanilla handles this, Companion redirects door interactions to the bottom block. So the function returns `pos.down()` if the IBlockstate is the top half of the door, or `pos` otherwise
 
@@ -45,6 +46,27 @@ Keep in mind that this scenario is exactly what I had to do to implement this be
 ### For all implementations
 The `TileEntityCursedTrigger` should be destroyed when the block is destroyed. This means that you should write/override/mixin into code to check for when the block has been broken and remove the attached `TileEntityCursedTrigger`. Usually, writing/overriding/mixin' the `breakBlock` function is enough. Again, check my implementations
 
+## If your block already contains a TileEntity
+In this case, the existing `TileEntity` acts as a container around an instance of `TileEntityCursedTrigger`.
+The `TileEntity` code has to be slightly modified to account for creation, retrieval and disposal of the inner `TileEntityCursedTrigger`
+
+### Things to do on the Block
+The block should still implement the `ICursableTrigger` interface, as it is recognized by the Triggered Dispersal as a valid target block. Normally, the latter would attach a `TileEntityCursedTrigger` to the block, but in this case the block already has a different TileEntity. The solution is adapting your `TileEntity` code
+
+### Things to do on the TileEntity
+The `TileEntity` should implement the `IProxedCursedTrigger` interface, that contains a few methods for creation, retrieval and disposal of the contained `TileEntityCursedTrigger` instance, and proxy methods to call functionality in it.
+1. First of all, the TE should contain a field of `TileEntityCursedTrigger` type. No need to set initial value, leave it to `null`
+2. `@Override` the `getInnerTrigger` method to return the aforementioned field. It is important that the instance `world` and `pos` fields are updated with the current TileEntity ones
+3. `@Override` the `createInnerTrigger` method to create a new instance of `TileEntityCursedTrigger`. `world` and `pos` should also be init-ed here
+4. `@Override` the `setInnerTrigger` method to set the value of the field to the passed value. This is needed to dispose the trigger when it runs out of applicable curses
+5. Modify (or `@Inject`, if using Mixins) the `readFromNBT` function so that it calls at some point the `readTriggerFromNBT` function
+6. Modify (or `@Inject`, if using Mixins) the `writeToNBT` function so that it calls at some point the `writeTriggerToNBT` function
+An example of injecting such code in the `TileEntityChest` vanilla class is here: 
+Well, that's all. Remember to return `true` in the `hasTileEntity(IBlockstate)` function in your block class.
+Now, the Triggered Dispersal will see that there's an existing TileEntity in the block position, will check if it is an instance of `IProxedCursedTrigger` and will communicate with it accordingly, setting up or updating curses.
+Your block should not call the `onTrigger(World, BlockPos, Entity)` function of the `ICursableTrigger` interface, but it should use the `World` and `BlockPos` objects to retrieve the TileEntity at `getEffectivePos`, cast it to `IProxedCursedTrigger` and call the `onTrigger(Entity)` function instead
+
+
 ## Behind the scenes: technical details
 Finally, let's talk a bit about this implementation of ICursableTrigger and why and how it works.
 In this system, there are mainly 4 actors in play:
@@ -59,13 +81,7 @@ If at that pos a `TileEntityCursedTrigger` already exists, it updates its curses
 If at that pos another `TileEntity` already exists, then we can't do nothing. So for now, no triggered inventories, batteries, furnaces, etc
 When the victim triggers the block, it retrieves the attached `TileEntity` and calls the onTrigger function, applying the effect to the victim
 
-### Limitations
-As said before, the only limitation is that the block that can trigger the brew must not already contain a `TileEntity`. 
-Sure, there are ways around that, for example exploiting the `getEffectivePos` function to place the TileEntity elsewhere, or store the TileEntities in another world and override the `ICursableTrigger` functions to account for that, but is not recommended. Also keep in mind that:
-- 1) This limitation was more severe in both original Witchery and W:R
-- 2) In the future I might think of a way around that and make it possible, probably by using another interface to inject into the target `TileEntity`
-
-### Misc
+## Misc
 - How performant is this?
 Pretty much there's no overhead. Very little code is executed after the `TileEntityCursedTrigger` is created, and (differently from W:R) it is non-ticking! This means that the TileEntity is not updated each Tick and has no CPU overhead unless it is triggered. Once triggered, the TE applies the effects, updates its state and returns dormant. Memory footprint is also tiny.
 Also, the TileEntity automatically removes itself when it runs out of curses to apply, so not even that small memory footprint will be there after the trigger has done the deed.
