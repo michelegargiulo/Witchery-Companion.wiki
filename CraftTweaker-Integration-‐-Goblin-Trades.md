@@ -1,12 +1,61 @@
-## Introduction
+# Introduction
 The Crafttweaker integration for the Hobgoblin Trades allows modpack makers to specify the trades each Hobgoblin can have, based on their profession. It allows to specify new professions, and sets its trades, the chance that each trade has to appear, and a fallback trade in case no default trades are selected when generating the trades list.
 
-## Requisites
+# Requisites
 This features requires the config option _Goblin - Tweak Custom Trades_ set to true (disabled by default)
 
-## Important Notes
-Enabling Goblin Custom Trades *will remove* all Witchery trades and professions from goblins.
+# Important Notes
+- Enabling Goblin Custom Trades *will remove* all Witchery trades and professions from goblins.
+- API and syntax changed starting from version 0.30.0-beta. In this page documentation is reported for both
 
+# Latest version (0.30.0-beta to current)
+## Usage
+```
+# Import
+import mods.smokeythebandicoot.witcherycompanion.GoblinTrading;
+# Optional imports
+import mods.smokeythebandicoot.witcherycompanion.GoblinProfession;
+import mods.smokeythebandicoot.witcherycompanion.GoblinTrade;
+
+# === Registration and Retrieval ===
+# Registers a profession with the given name. The name acts as an identifier. Returns a GoblinProfession object. Returns null if the registration was unsuccessful
+val farmerProfession = GoblinTrading.registerProfession("farmer");
+
+# This works too. To later access the profession you can use the 'getProfession' function
+GoblinTrading.registerProfession("smith");
+
+# Retrieve a previously-registered profession. Returns a GoblinProfession object, or null if the profession does not exist
+val smithProfession as GoblinProfession = GoblinTrading.getProfession("smith");
+
+# Unregisters a previously-registered profession. Returns a GoblinProfession object representing the removed profession, or null if the profession did not exist
+val unregisteredProfession = GoblinTrading.unregisterProfession("farmer");
+
+# Lists all currently registered profession names. Returns an array of strings
+for professionName in GoblinTrading.listProfessionNames() {
+  print(professionName);
+}
+
+# Lists all currently registered professions. Returns an array of GoblinProfession objects
+for profession in GoblinTrading.listProfessions() {
+  print(profession.getName());
+}
+
+
+# === GoblinProfession ===
+# The GoblinProfession object represents a Goblin Profession
+
+# Returns the profession name. Returns a String
+farmerProfession.getName()
+
+# Returns an object of type GoblinTrade. Represents the fallback trade of this profession
+val farmerFBTrade as GoblinTrade = farmerProfession.getFallbackTrade();
+
+# Sets the Fallback trade of the profession. Takes an object of type GoblinTrade and returns it as it is, or null if operation was unsuccessful
+farmerProfession.setFallbackTrade(GoblinTrade)
+```
+
+
+# Previous version (initial to 0.29.1-beta)
 ## Usage
 ```
 # Import
