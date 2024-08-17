@@ -37,7 +37,7 @@ import crafttweaker.item.IItemStack;
 
 # All Thaumcraft Nitor variants are valid heat blocks
 for nitorItem in <ore:nitor>.items {
-  Kettle.registerHeatSourceBlock(nitorItem as Block);
+  Kettle.registerHeatSourceBlock(nitorItem as IBlock);
 }
 
 ```
