@@ -27,3 +27,17 @@ Kettle.removeHeatSourceBlock(IBlock block)
 # [boolean] Returns true if the specified IBlockState is a valid Cauldron Heat Source
 Kettle.isHeatSource(IBlockState state)
 ```
+
+## Examples
+```
+# Import
+import mods.smokeythebandicoot.witcherycompanion.Kettle;
+import crafttweaker.block.IBlock;
+import crafttweaker.item.IItemStack;
+
+# All Thaumcraft Nitor variants are valid heat blocks
+for nitorItem in <ore:nitor>.items {
+  Kettle.registerHeatSourceBlock(nitorItem as Block);
+}
+
+```
