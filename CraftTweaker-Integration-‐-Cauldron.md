@@ -13,16 +13,16 @@ import mods.smokeythebandicoot.witcherycompanion.Cauldron;
 
 # Methods
 # [void] Registers a new blockstate as a Cauldron heat source
-Cauldron.registerHeatSourceBlockstate(crafttweaker.api.block.IBlockState blockstate)
+Cauldron.registerHeatSourceBlockstate(IBlockState blockstate)
 
 # [void] Registers a new block as a Cauldron heat source
-Cauldron.registerHeatSourceBlock(crafttweaker.api.block.IBlock block)
+Cauldron.registerHeatSourceBlock(IBlock block)
 
 # [void] Removes a blockstate as a Cauldron heat source
-Cauldron.removeHeatSourceBlockstate(crafttweaker.api.block.IBlockState blockstate)
+Cauldron.removeHeatSourceBlockstate(IBlockState blockstate)
 
 # [void] Removes a block as a Cauldron heat source
-Cauldron.removeHeatSourceBlock(crafttweaker.api.block.IBlock block)
+Cauldron.removeHeatSourceBlock(IBlock block)
 
 # [boolean] Returns true if the "state" blockstate is a valid heat source for the cauldron
 Cauldron.isHeatSource(IBlockState state)
