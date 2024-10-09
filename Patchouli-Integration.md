@@ -41,6 +41,7 @@ Indication that blinking items are optional
 
 ### Additions
 - Much longer introduction, detailing Altar requirements, Grasspers usage, Redstone interaction, Coven requirements, Arthanas, Charged attuned stones, combining and redirecting rites.
+- [Configurable] Page that displays the Foci available for the Rite of the Shifting Seasons
 
 ### Changes
 - Circle Size is no longer displayed below the circles
@@ -50,10 +51,7 @@ Indication that blinking items are optional
 - Some rituals have a very slightly different name, to distinguish similar rites and for text length constraints
 
 
-## Brews and Infusions - 99%
-### Missing
-- Kettle recipe texture on the recipe pages
-
+## Brews and Infusions - 100%
 ### Additions
 - Description for crafting ingredients and their effects if drunk
 - More detailed instructions for both Kettle brews and Infusions
@@ -63,7 +61,7 @@ Indication that blinking items are optional
 
 
 
-## Herbology - 99%
+## Herbology - 100%
 ### Missing:
 - Progress unlock trigger for Disturbed Cotton page
 
@@ -126,6 +124,9 @@ Generic section that contains Witchery ingredient items and how to obtain them
 
 ### Dimensions - 33%
 Section that contains information about Dimensions added by Witchery. For now, it only contains the Spirit World
+
+### Observations - 100%
+Section that contains lore for the Lycanthropy, similar to what Witchery does for "Observations of an Immortal". No Torn pages, just some basic lore to guide the player into building a Wolf Altar and following its instructions
 
 
 
