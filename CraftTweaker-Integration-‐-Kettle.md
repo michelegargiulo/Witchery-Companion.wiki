@@ -27,9 +27,21 @@ Kettle.removeHeatSourceBlock(IBlock block)
 
 # [boolean] Returns true if the specified IBlockState is a valid Cauldron Heat Source
 Kettle.isHeatSource(IBlockState state)
+
+# [void] Registers a new recipe with the following parameters:
+# id: id of the recipe. Must be in resource location format. It's optional, if null is passed a random id is generated
+# result: result of the recipe
+# requiredPower: altar power required to perform the recipe
+# hatBonus: how many additional brews to give to a player that has is wearing a Babas' hat or Witch hat 
+# familiarPower: string representing the required familiar power. Refer to "List of Familiar Powers" list below. If null, no familair is required
+# dimension: dimension id. If null, the recipe is valid in any dimension. Otherwise, the recipe can be performed only in the specified dimension. Use the command `/forge dimensions` for a list of your registered dimensions and their IDs
+# isSpecial: if true, adds a paragraph in the Brews and Infusions book for a small description, editable with lang files. Set to false if you do not intend to add a description or if you're using Patchouli documentation shipped with Witchery: Companion
+# inputs: inputs of the recipes. If the list is longer than 6 elements, only the first six will be considered. An array can be passed as well
+registerRecipe(String id, IItemStack result, float requiredPower, int hatBonus, String familiarPower, Integer dimension, boolean isSpecial, IIngredient... inputs)
 ```
 
 ## Examples
+### Manage Heat Sources
 ```
 # Import
 import mods.smokeythebandicoot.witcherycompanion.Kettle;
@@ -40,6 +52,32 @@ import crafttweaker.item.IItemStack;
 for nitorItem in <ore:nitor>.items {
   Kettle.registerHeatSourceBlock(nitorItem as IBlock);
 }
+```
+
+### Manage recipes
+```
+# Import
+import mods.smokeythebandicoot.witcherycompanion.Kettle;
+
+# Registers a new recipe that gives an Apple, requires 550 Altar power, has 0 chance of bonus, does not require familiar power or dimension and takes a bunch of ingredients as input
+Kettle.registerRecipe("witcherycompanion:yummy_apples", <minecraft:apple>, 550, 0, null, null, false,
+<minecraft:iron_ingot>, <minecraft:sapling:0>, <ore:logWood>, <ore:dustRedstone>,
+<minecraft:emerald>, <minecraft:diamond>);
+
+# Same as above, but this recipe requires "brew_matery" familiar power (given by toads) and requires Nether dimension (ID -1)
+Kettle.registerRecipe("witcherycompanion:what_wheat", <minecraft:wheat>, 1, 0, "brew_mastery", -1, false,
+<minecraft:iron_ingot>, <minecraft:dye:4>, <ore:logWood>, <ore:dustRedstone>,
+<minecraft:emerald>, <minecraft:diamond>);
+
+# Removes the Mystic Unguent Kettle recipe
+Kettle.removeRecipe("witchery:kettle/mystic_unguent");
+```
+
+## List of Familiar Powers
+```
+Owl familiar: "broom_mastery"
+Cat familiar: "curse_mastery"
+Toad familiar: "brew_mastery"
 ```
 
 ## List of Witchery recipes' resource location
