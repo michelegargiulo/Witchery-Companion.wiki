@@ -49,5 +49,23 @@ Cauldron.registerHeatSourceBlock(<minecraft:lava_still>);
 
 ## List of Witchery recipe resource location
 ```
-
+witchery:cauldron/nether_wart
+witchery:cauldron/pit_traps/pit_grass
+witchery:cauldron/boiled_meat/cooked_porkchop
+witchery:cauldron/boiled_meat/cooked_chicken
+witchery:cauldron/rotten_flesh
+witchery:cauldron/mutating_sprig
+witchery:cauldron/luck_drop
+witchery:cauldron/boiled_meat/cooked_odd_porkchop
+witchery:cauldron/chalk/heart_circle_glyph
+witchery:cauldron/chalk/infernal_circle_glyph
+witchery:cauldron/pit_traps/pit_dirt
+witchery:cauldron/boiled_meat/cooked_sheep_liver
+witchery:cauldron/mutandis_extremis
+witchery:cauldron/boiled_meat/cooked_beef
+witchery:cauldron/mutandis
+witchery:cauldron/chalk/otherwhere_circle_glyph
+witchery:cauldron/boiled_meat/cooked_mutton
+witchery:cauldron/end_stone
+witchery:cauldron/player_compass
 ```
