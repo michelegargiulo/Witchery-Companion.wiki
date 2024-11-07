@@ -3,7 +3,8 @@ The CraftTweaker integration for the Kettle allows modpack makers to specify blo
 By default, the only blocks that acts as a Heat source are block whose material is Material.FIRE
 
 ## Requirements
-This features requires `"Tweak Enable Crafttweaker Integration"=true` in config file to be enabled. This config defaults to true, as enabling it without using does not alter Kettle behaviour in any way
+- This features requires `"Tweak Enable Crafttweaker Integration"=true` in config file to be enabled. This config defaults to true, as enabling it without using does not alter Kettle behaviour in any way
+- Compatibility mode in Witchery: Resurrected config must be set to true for adding/removing recipes
 
 
 ## Usage
