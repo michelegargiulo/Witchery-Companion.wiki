@@ -4,7 +4,7 @@ By default, the only block that acts as a Heat source is FIRE
 
 ## Requirements
 - This features requires `"Witch's Cauldron - Tweak Enable Crafttweaker Integration"=true` in config file to be enabled. This config defaults to true, as enabling it without using does not alter Witch Cauldron behaviour in any way
-- Compatibility mode in Witchery: Resurrected config must be enabled
+- Compatibility mode in Witchery: Resurrected config must be enabled for adding/removing recipes
 
 
 ## Usage
