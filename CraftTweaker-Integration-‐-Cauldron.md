@@ -1,6 +1,6 @@
 ## Introduction
-The CraftTweaker integration for the Witch's Cauldron allows modpack makers to specify blockstates that act as a heat source for the Witch's Cauldron.
-By default, the only block that acts as a Heat source is FIRE
+The CraftTweaker integration for the Witch's Cauldron allows modpack makers to manage cauldron recipes and specify blockstates that act as a heat source for the Witch's Cauldron. By default, the only block that acts as a Heat source is FIRE.
+For now, it is not possible to specify new rituals or change existing ones.
 
 ## Requirements
 - This features requires `"Witch's Cauldron - Tweak Enable Crafttweaker Integration"=true` in config file to be enabled. This config defaults to true, as enabling it without using does not alter Witch Cauldron behaviour in any way
@@ -46,6 +46,19 @@ Cauldron.removeHeatSourceBlock(<blockstate:minecraft:fire>.getBlock());
 
 # Lava source block is now a valid heat source
 Cauldron.registerHeatSourceBlock(<minecraft:lava_still>);
+```
+
+### Adds a new recipe that takes any dustRedstone, a Blue Orchid and a Sponge (needs to be last) and with 1000 altar power gives the player a potion of water breathing
+```
+import mods.smokeythebandicoot.witcherycompanion.Cauldron;
+import crafttweaker.item.IIngredient;
+import crafttweaker.item.IItemStack;
+
+val water_breathing_potion as IItemStack = <minecraft:potion>.withTag({Potion: "minecraft:water_breathing"});
+
+Cauldron.registerRecipe(water_breathing_potion, <minecraft:sponge>, 1000, [<ore:dustRedstone>, <minecraft:red_flower:1>] as IIngredient[]);
+
+Cauldron.removeRecipe("witchery:cauldron/mutandis");
 ```
 
 ## List of Witchery recipe resource location
