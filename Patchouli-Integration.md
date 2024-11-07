@@ -1,12 +1,10 @@
-# Introduction - as of 0.31.1-beta
+# Introduction - as of 0.33.0-beta
 While Witchery in-game books are a very good starting point, they might be lacking some crucial information that still has to be looked-up on the Wiki, breaking the immersion. Witchery: Companion revamps this in-game documentation by providing a single book, with feature-parity with Witchery book in terms of content, but with a new look and with many, many more options and customizations.
 
 Note: Patchouli integration, despite being quite stable, is currently WIP, and contains lots of missing links and unfinished content.
 
 # Current Integration
-## Witches' Brews - 99%
-### Missing
-- Tooltip with required altar power for each ingredient
+## Witches' Brews - 100%
 
 ### Additions
 - [Configurable] Option to describe more in detail what the "Bottling Skill" is and how to increase it
@@ -35,9 +33,9 @@ Note: Patchouli integration, despite being quite stable, is currently WIP, and c
 
 
 
-## Circle Magic - 99%
+## Circle Magic - 100%
 ### Missing
-Indication that blinking items are optional
+~Indication that blinking items are optional~ Optional items are now marked as optional with both a tooltip in their display name and a transparency when they render. The transparency might break in the presence of other mods that chance ItemStack rendering. While Companion retains compatibility with CodeChickenLib, other mods might still break this (Optifine, probably)
 
 ### Additions
 - Much longer introduction, detailing Altar requirements, Grasspers usage, Redstone interaction, Coven requirements, Arthanas, Charged attuned stones, combining and redirecting rites.
@@ -59,6 +57,8 @@ Indication that blinking items are optional
 ### Changes
 - Kettle recipes are separated into two sections: Brews and Infusions
 
+### Addition
+- Introduction to Infusions, how they work, requirements, power requirements and recharge
 
 
 ## Herbology - 100%
@@ -66,7 +66,7 @@ Indication that blinking items are optional
 - Progress unlock trigger for Disturbed Cotton page
 
 ### Additions:
-- Page for Disturbed Cotton
+- Page for Disturbed Cotton and Minedrake bulb
 
 ### Secrets:
 - Disturbed Cotton is considered secret and will be revealed when the player visits the Spirit World
@@ -95,14 +95,15 @@ Indication that blinking items are optional
 - Unlocked when you successfully perform a brazier recipe or rite of (fetish) binding
 
 
+
 ## Book of Biomes - 0%
 - Out of scope, won't be replaced
 
 
 
-## Observations of an Immortal - 80%
+## Observations of an Immortal - 100%
 ### Changes
-- [Configurable, WIP] Knowledge is obtained by right-clicking Torn Pages, rather than crafting them together with the book. Stated in the tooltip
+- [Configurable] Knowledge is obtained by right-clicking Torn Pages, rather than crafting them together with the book. Stated in the tooltip
 
 
 
@@ -113,17 +114,17 @@ Details about Altars, how to build them, how their power works, info about range
 ### Mutations - 100%
 How to use the mutating sprig, also shows how to perform mutations (both block pattern and required entities)
 
-### Constructs - 20%
-Generic sections that contains info about other notable devices in Witchery, such as Charms, Dream Weavers, Poppets, Taglocks, Spinning Wheel, Traps, etc
+### ~Constructs~ now renamed Artifacts - 50%
+Generic sections that contains info about other notable devices in Witchery, such as Charms, Dream Weavers, Poppets, Taglocks, Spinning Wheel, Traps, etc. Now also includes Chants, Familiars, Covens (including quests)
 
-### Creatures - 5%
+### Creatures - 40%
 Section that contains detailed information about each Entity added by witchery. Includes Imps, Goblins, Nightmares, etc. Contains secrets unlocked in different ways
 
-### Resources - 1%
+### Resources - 30%
 Generic section that contains Witchery ingredient items and how to obtain them
 
-### Dimensions - 33%
-Section that contains information about Dimensions added by Witchery. For now, it only contains the Spirit World
+### ~Dimensions~ now named Dimensions and Structures - 100%
+Section that contains information about Dimensions and Structures added by Witchery. Contains all added dimensions and structures like Wicker Man, Coven circles, goblin huts, Spirit portal, etc
 
 ### Observations - 100%
 Section that contains lore for the Lycanthropy, similar to what Witchery does for "Observations of an Immortal". No Torn pages, just some basic lore to guide the player into building a Wolf Altar and following its instructions
@@ -136,7 +137,3 @@ WIP
 
 # Known issues
 Slow performance when reloading book (it reloads everytime the player unlocks a secret, and it takes around 200-300ms. Will be greatly improved in the future)
-
-# Future Plans
-- Section in Observations to detail Werewolf transform
-- More details on Vampire/Werewolf transforms, unlocked as you progress
