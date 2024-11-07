@@ -26,6 +26,13 @@ Cauldron.removeHeatSourceBlock(IBlock block)
 
 # [boolean] Returns true if the "state" blockstate is a valid heat source for the cauldron
 Cauldron.isHeatSource(IBlockState state)
+
+# [void] Registers a new recipe. The reqired ingredients will be the 'inputs', in any order, plus a trigger ingredient
+Cauldron.registerRecipe(IItemStack result, IIngredient trigger, int power, IIngredient[] inputs)
+
+# [void] Removes an existing recipe. For better efficiency and precision, a string representing a resource location needs to be provided. The format should be <modid:path>, for example: "witchery:kettle/brew_sleep".
+A list of all default witchery recipes' resource locations can be found below
+Cauldron.removeRecipe(String resourceLocation)
 ```
 
 ## Examples
@@ -38,4 +45,9 @@ Cauldron.removeHeatSourceBlock(<blockstate:minecraft:fire>.getBlock());
 
 # Lava source block is now a valid heat source
 Cauldron.registerHeatSourceBlock(<minecraft:lava_still>);
+```
+
+## List of Witchery recipe resource location
+```
+
 ```
