@@ -37,8 +37,10 @@ Cauldron.removeRecipe(String resourceLocation)
 ```
 
 ## Examples
-### Unregister fire as a heat source, and register Lava Source blocks as a valid one
+### Managing Heat sources
 ```
+# Unregister fire as a heat source, and register Lava Source blocks as a valid one
+
 import mods.smokeythebandicoot.witcherycompanion.Cauldron;
 
 # Fire can no longer be used as a heat source
@@ -48,8 +50,10 @@ Cauldron.removeHeatSourceBlock(<blockstate:minecraft:fire>.getBlock());
 Cauldron.registerHeatSourceBlock(<minecraft:lava_still>);
 ```
 
-### Adds a new recipe that takes any dustRedstone, a Blue Orchid and a Sponge (needs to be last) and with 1000 altar power gives the player a potion of water breathing
+### Managing recipes
 ```
+# Adds a new recipe that takes any dustRedstone, a Blue Orchid and a Sponge (needs to be last) and with 1000 altar power gives the player a potion of water breathing
+
 import mods.smokeythebandicoot.witcherycompanion.Cauldron;
 import crafttweaker.item.IIngredient;
 import crafttweaker.item.IItemStack;
