@@ -1,4 +1,4 @@
-Welcome to the Witchery: Companion wiki!
+Welcome to the Witchery: Companion wiki! (WIP)
 
 Here you can find information about how to interface with the API Companion provides and CraftTweaker integration
 
