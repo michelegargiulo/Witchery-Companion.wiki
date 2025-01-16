@@ -13,6 +13,18 @@ In W:R, this dispersal is fundamentally broken:
 # Solution
 Witchery:Companion hooks into Witchery and replaces the entire Triggered Dispersal system with its own. The new system dynamically attaches the Trigger behaviour to suitable (but still code-defined) blocks. This approach is much more expandable and maintainable, and opens to third-party developers the possibility to add their own triggers, even for blocks that have a TileEntity attached to them
 
+# Features
+Create a Triggered Dispersal Brew and throw it on a triggerable block. Splash multiple ones to trigger upon sequential activations (the brews must be exactly the same). List of Out-of-the-box cursable blocks with their (trigger actions):
+- Pressure Plates (stepped on)
+- Beds (slept on)
+- Buttons (pressed)
+- Chests & Ender Chests  (opened)
+- Doors, Trapdoors & Fence Gates (opened or closed)
+- Levers (triggered)
+- Trip wire & Trip wire hooks (stepped on)
+- Workbench (opened)
+- Grasspers (interacted)
+
 # For modpack makers
 While the current state of Triggered Dispersal in W:R is pretty much an early WIP, Witchery: Companion gives the possibility to disable this addition in the config file, under the Brews section. Behaviour with this patch disabled has not been tested extensively, but, as said, W:R behaviour already leads to crashes anyway. Recommended to keep this patch on.
 
