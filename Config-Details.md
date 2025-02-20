@@ -15,9 +15,9 @@ In order to work, requires 'Earth Infusion - Tweak Enable Crafttweaker Compat' t
   * Chainmail, Iron and Gold armor
   * Iron and Gold swords
 * true -> enables more items that can be attracted using Earth Infusion powers:
-  * 
-  * 
-  * 
-  * 
-  * 
-  * 
+  * Shears, Shields, Buckets, Flint and Steel, Compass, Clock, Iron and Gold Horse Armor
+  * Minecarts
+  * Iron and Gold Blocks, Ingots and Nuggets
+  * Iron bars, Trap door, Door, Anvil, Hopper, Cauldron
+  * Boline, Huntsman Spear, Crossbow Pistol, Cane sword, Circle Talisman, Moon Charm, Death's Hand (only when deployed), Vampire heavy armor, Arthana
+  * Kettle, Brazier, Witches oven, Fume funnel (also filtered), Cauldron, Silver vat, Bear trap, Sun collector, Blood crucible
