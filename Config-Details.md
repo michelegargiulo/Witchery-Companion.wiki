@@ -6,3 +6,18 @@ The wiki fills the purpose of providing such information for the config values. 
   - More details here https://github.com/michelegargiulo/Witchery-Companion/wiki/API-%E2%80%90-Triggered-Dispersal
 * false -> (not recommended) rework is not enabled, Witchery: Resurrected Triggered Dispersal will be used instead
   - will lead to bugs and crashes
+
+
+## Infusion - Earth Infusion - Tweak Attract Extra Items
+In order to work, requires 'Earth Infusion - Tweak Enable Crafttweaker Compat' to be enabled
+* false -> only items registered by Witchery:
+  * Iron and Gold tools
+  * Chainmail, Iron and Gold armor
+  * Iron and Gold swords
+* true -> enables more items that can be attracted using Earth Infusion powers:
+  * 
+  * 
+  * 
+  * 
+  * 
+  * 
