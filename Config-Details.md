@@ -8,7 +8,7 @@ The wiki fills the purpose of providing such information for the config values. 
   - will lead to bugs and crashes
 
 
-## Infusion - Earth Infusion - Tweak Attract Extra Items
+## Infusion - Earth Infusion - Tweak Attract Extra Items (from 0.34.1)
 In order to work, requires 'Earth Infusion - Tweak Enable Crafttweaker Compat' to be enabled
 * false -> only items registered by Witchery:
   * Iron and Gold tools
