@@ -36,10 +36,10 @@ An umpowered Altar has the following stats:
   - x10 recharge scale, x10 power scale (creative-only)
 
 ## Pre-requisites
-ModConfig
+Requires `"Altar - Tweak Enable Crafttweaker Compat"=true`
 
 ## Features
-The AltarApi for Altar Boosters allows dynamic (un)registration of Altar Boosters. While Boosters can be registered and unregistered at any time, even after world load, it is a good idea to not modify them on the fly, and usually during late PostInit
+The `AltarApi` for Altar Boosters allows dynamic (un)registration of Altar Boosters. While Boosters can be registered and unregistered at any time, even after world load, it is a good idea to not modify them on the fly, and usually during late `PostInit`
 ```
 # Registers a new IBlockState as an Altar Booster of the specified type
 void registerAltarBooster(IBlockState state, EAltarBoosterType type, AltarBoosterFunc booster)
@@ -61,7 +61,7 @@ AltarBoosterFunc getBooster(IBlockState state, EAltarBoosterType type)
 ```
 
 # AltarBoosterFunc
-`AltarBoosterFunc `is a class that holds information about an Altar Booster:
+`AltarBoosterFunc` is a class that holds information about an Altar Booster:
 - [priority] Its priority (so it takes precedence on other boosters of the same type)
 - [consumer] How it boosts the Altar
 
@@ -94,11 +94,11 @@ AltarApi.registerAltarBooster(
 ```
 
 # AltarBoosterInfo
-`AltarBoosterInfo `is just a data class that holds information the Altar boost:
+`AltarBoosterInfo` is just a data class that holds information the Altar boost:
 - recharge scale
 - power scale
 - range scale
 - enhancement level
 
-An `AltarBoosterInfo `is passed to the `AltarBoosterConsumer `by the API.
+An `AltarBoosterInfo` is passed to the `AltarBoosterConsumer` by the API.
 Only the booster with the highest priority of each group will be called
