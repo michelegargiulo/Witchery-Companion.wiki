@@ -1,8 +1,6 @@
 # Introduction
 Witchery and Witchery:Resurrected introduce a game mechanic called brewing. Players can create their brews with different effects, from potions to curses. Depending on the (final) ingredient(s) used, such brews can be applied in different ways. For example, they can be drank or splashed. Those are called dispersals. One such dispersal, is triggered dispersal. It allows the player to throw the brew on some specific blocks, such as doors, trapdoors, fence gates, buttons, levers and pressure plates. On impact, those blocks will store the brew's effects and when an entity interacts with it, the entity receives the effect. So the effect is dormant until the block activation triggers it upon the activator entity.
 
-**This feature is EXPERIMENTAL. I did not find any instability, but more testing is needed. Report bugs**
-
 # Problem
 In W:R, this dispersal is fundamentally broken:
 1. It does not work and leads to crashes when the trigger activates. 
