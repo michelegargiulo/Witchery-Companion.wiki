@@ -1,6 +1,6 @@
 # Introduction
 Altar boosters are special type of blocks or items that can be placed on top of an Altar to enhance some of its properties.
-Witchery: Resurrected scans the blocks on top of the Altar and applies the boosts accordingly, keeping in mind that they are grouped under certain **types**, and the Altar can only receive a boost from each type.
+Witchery: Resurrected scans the blocks on top of the Altar and applies the boosts accordingly, keeping in mind that they are grouped under certain **types**, and the Altar can only receive a boost from each type. 
 There are a total of 5 Altar Booster types:
 - SKULLS
 - CANDLES (Torch and Candelabra)
@@ -8,6 +8,10 @@ There are a total of 5 Altar Booster types:
 - INFINITY (Infinity Egg)
 - PLACED ITEMS (Arthana, Pentacle, etc) are handled a tad bit differently and are currently outside the scope of this API. This means that things like Pentacles, Arthana, etc. cannot be modified in any way (for now).
 The API only allows changing SKULLS, CANDLE and CHALICE types.
+
+## Altar Booster priority
+As just said, W:R only considers one booster per type (the best one that is placed on the Altar). While this priority is handled by W:R in-code, Companion API tries to make this more configurable, assigning a priority to each Altar Booster.
+Infinity Egg is always applied at the end (hard-coded)
 
 # Default Altar capabilities
 An umpowered Altar has the following stats:
@@ -17,15 +21,15 @@ An umpowered Altar has the following stats:
 - Enhancement Level: 0 (increases by 18% the limit of each power source)
 
 # Default Altar boosters (excluding Placed Items)
-* Skull (SKULL type)
+* Skull (SKULL type) - Priority: 100
   - Mob: +1 recharge scale, +1 power scale
   - Wither Skeleton: +2 recharge scale, +2 power scale
   - Player head: +3 recharge scale, +2 power scale
-* Torch (CANDLE type)
+* Torch (CANDLE type) - Priority: 100
   - +1 recharge scale
-* Candelabra (CANDLE type)
+* Candelabra (CANDLE type) - Priority: 200
   - +2 recharge scale
-* Chalice (CHALICE type)
+* Chalice (CHALICE type) - Priority: 100
   - Empty: +1 power scale
   - Full: +2 power scale
 * Infinity Egg (INFINITY type)
