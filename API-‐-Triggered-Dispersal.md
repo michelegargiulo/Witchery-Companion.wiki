@@ -14,7 +14,7 @@ Witchery:Companion hooks into Witchery and replaces the entire Triggered Dispers
 # Features
 Create a Triggered Dispersal Brew and throw it on a triggerable block. Splash multiple ones to trigger upon sequential activations (the brews must be exactly the same). List of Out-of-the-box cursable blocks with their (trigger actions):
 - Pressure Plates (stepped on)
-- Beds (slept on)
+- Beds (slept in)
 - Buttons (pressed)
 - Chests & Ender Chests  (opened)
 - Doors, Trapdoors & Fence Gates (opened or closed)
