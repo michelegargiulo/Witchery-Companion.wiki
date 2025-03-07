@@ -11,7 +11,7 @@ Here you can find information about how to interface with the API Companion prov
 # For Modders
 ## API
 - [Triggered Dispersal](https://github.com/michelegargiulo/Witchery-Companion/wiki/API-%E2%80%90-Triggered-Dispersal)
-- [Altar Boosters]
+- [Altar Boosters](https://github.com/michelegargiulo/Witchery-Companion/wiki/API-%E2%80%90-Altar-Boosters)
 
 # For Modpack Makers
 ## Updating / Adding / Integrating into Patchouli
