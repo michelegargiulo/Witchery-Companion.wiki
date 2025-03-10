@@ -110,6 +110,7 @@ OverworldInfusion.removeThrowable(IBlock block)
 ## Ore Transformations
 The Overworld Infusion can extract ingots from metallic ores, leaving Stone behind.
 CraftTweaker integration for Overworld Infusion is able to specify which ingot (or item in general) can be pulled from which ore (or any block in general) and what is left behind (usually, stone).
+
 NOTE: Witchery provides a pretty solid fallback option. In case it does not have an explicit conversion (like Iron Ore -> 2x Iron Ingot) it will try to look into the OreDictionary to check if the Ore Block has an "oreSomething" oredict and if an equivalent "ingotSomething" exists in the oredict registry. If it does, it spits out one of the ItemStacks that has the "ingotSomething" oredict.
 This functionality can be customized with the `Overworld Infusion - Tweak Ore To Ingot Fallbacks` config option. An array of strings that by default only contains "ingot". You can specify more fallback conversion adding more strings, like "gem" or "dust", and the Infusion would transform things like Redstone Ore into 2x Redstone Dust, or Diamond Ore into 2x Diamond.
 Leave the config option empty to remove fallbacks. Every fallback conversion will always convert the Ore Block into Stone.
