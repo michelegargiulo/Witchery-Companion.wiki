@@ -1,4 +1,4 @@
-# Introduction - as of 0.33.0-beta
+# Introduction - as of 0.35.0-beta
 While Witchery in-game books are a very good starting point, they might be lacking some crucial information that still has to be looked-up on the Wiki, breaking the immersion. Witchery: Companion revamps this in-game documentation by providing a single book, with feature-parity with Witchery book in terms of content, but with a new look and with many, many more options and customizations.
 
 Note: Patchouli integration, despite being quite stable, is currently WIP, and contains lots of missing links and unfinished content.
@@ -35,7 +35,7 @@ Note: Patchouli integration, despite being quite stable, is currently WIP, and c
 
 ## Circle Magic - 100%
 ### Missing
-~Indication that blinking items are optional~ Optional items are now marked as optional with both a tooltip in their display name and a transparency when they render. The transparency might break in the presence of other mods that chance ItemStack rendering. While Companion retains compatibility with CodeChickenLib, other mods might still break this (Optifine, probably)
+~Indication that blinking items are optional~ Optional items are now marked as optional with both a tooltip in their display name and a transparency when they render. The transparency might break in the presence of other mods that change ItemStack rendering. While Companion retains compatibility with CodeChickenLib, other mods might still break this (Optifine, probably)
 
 ### Additions
 - Much longer introduction, detailing Altar requirements, Grasspers usage, Redstone interaction, Coven requirements, Arthanas, Charged attuned stones, combining and redirecting rites.
@@ -44,7 +44,6 @@ Note: Patchouli integration, despite being quite stable, is currently WIP, and c
 ### Changes
 - Circle Size is no longer displayed below the circles
 - Some rite details are moved from the description to a small note on the footpage
-- Optional items will blink in the book. In the future they might be implemented as semi-transparent items and an indication in the item tooltip
 - Rituals are grouped a little differently
 - Some rituals have a very slightly different name, to distinguish similar rites and for text length constraints
 
@@ -114,13 +113,13 @@ Details about Altars, how to build them, how their power works, info about range
 ### Mutations - 100%
 How to use the mutating sprig, also shows how to perform mutations (both block pattern and required entities)
 
-### ~Constructs~ now renamed Artifacts - 50%
+### ~Constructs~ now renamed Artifacts - 100%
 Generic sections that contains info about other notable devices in Witchery, such as Charms, Dream Weavers, Poppets, Taglocks, Spinning Wheel, Traps, etc. Now also includes Chants, Familiars, Covens (including quests)
 
-### Creatures - 40%
+### Creatures - 90%
 Section that contains detailed information about each Entity added by witchery. Includes Imps, Goblins, Nightmares, etc. Contains secrets unlocked in different ways
 
-### Resources - 30%
+### Resources - 80%
 Generic section that contains Witchery ingredient items and how to obtain them
 
 ### ~Dimensions~ now named Dimensions and Structures - 100%
