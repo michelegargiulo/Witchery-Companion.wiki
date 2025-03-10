@@ -46,6 +46,8 @@ If the `Overworld Infusion - Tweak Attract Extra Items` config option is true, C
 * Hand of Death (only when in scythe form)
 * Vampire heavy armor
 
+NOTE: Companion will also adds Compatibility with Tinkers Construct / Constructs Armory for metal items. If enabled, any weapon/tool/armor that is composed by a part made out of metal will be considered metallic. TiC support will come in the next versions
+
 ```
 # Methods
 # Adds the specified ItemStack as metal item
