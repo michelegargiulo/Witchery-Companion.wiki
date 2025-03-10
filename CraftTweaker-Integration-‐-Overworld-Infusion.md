@@ -76,6 +76,7 @@ Witchery considers out of the box the following items as "throwable":
 * Nether Bricks (also stairs and slabs)
 * Hardened Clay
 * Coal Block
+
 NOTE: Witchery-added blocks are added as Blocks, not IBlockStates. The `removeThrowable(IBlockState state)` method won't work, use the `removeThrowable(IBlock block)` instead
 
 ### Companion Throwable Blocks
@@ -130,7 +131,7 @@ OverworldInfusion.removeOreTransformation(IBlockState state)
 
 
 ## Metal Entities
-Metal Entities is a feature entirely by Companion. Since the Infusion can knockback entities wearing metal armor, it makes sense to also knockback entities made entirely out of metal.
+Metal Entities is a feature entirely by Companion. Since the Infusion can knockback entities wearing metal armor, it makes sense to also knockback entities made entirely out of metal. The `Overworld Infusion - Tweak Knockback Metal Entities` enables this feature
 
 ### Companion Metal Entities
 * Iron Golem
