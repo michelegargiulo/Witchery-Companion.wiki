@@ -27,8 +27,15 @@ import mods.smokeythebandicoot.witcherycompanion.SpectralFamiliar;
 # [void] Adds a sniffable item that will trigger a search for any of the specified blockstates
 SpectralFamiliar.addOreToSniff(IItemStack sniff, IBlockState... states)
 
-# [void] Removes a sniffable item
-SpectralFamiliar.void removeOreToSniff(IBlockState state)
+# [void] Removes a block from all groups containing that block
+SpectralFamiliar.removeOreToSniff(IBlockState state);
+
+# [void] Removes a blocks from the set of blocks that the familiar looks for when sniffing the item
+SpectralFamiliarApi.removeOreToSniff(IItemStack sniffable, IBlockState state);
+
+# [void] Removes a sniffable and all the associated blocks
+SpectralFamiliar.removeOreToSniff(IItemStack sniffable);
+
 ```
 
 ## Examples
@@ -38,4 +45,15 @@ import mods.smokeythebandicoot.witcherycompanion.SpectralFamiliar;
 
 # Spectral familiar will look for Diamond blocks and Gold blocks when it sniffs an Apple
 SpectralFamiliar.addOreToSniff(<minecraft:apple>, <blockstate:minecraft:diamond_block>, <blockstate:minecraft:gold_block>);
+
+# The Spectral Familiar won't ever look for diamonds
+# NOTE: By default, the 'Diamond' group is made up of Emerald Ore and Diamond Ore. This means that giving the 
+# Spectral familiar a Diamond, will make it look only for Emerald Ores
+SpectralFamiliar.removeOreToSniff(<blockstate:minecraft:diamond_ore>);
+
+# The Spectral Familiar will only look for Coal Ore and Diamond Ore, if given Coal. Other groups will be unchanged
+SpectralFamiliar.removeOreToSniff(<minecraft:coal>, <blockstate:minecraft:emerald_ore>);
+
+# The Spectral Familiar won't accept Gold Ingots
+SpectralFamiliar.removeOreToSniff(<minecraft:gold_ingot>);
 ```
