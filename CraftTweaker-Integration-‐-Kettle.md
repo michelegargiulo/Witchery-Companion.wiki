@@ -29,7 +29,6 @@ Kettle.removeHeatSourceBlock(IBlock block)
 Kettle.isHeatSource(IBlockState state)
 
 # [void] Registers a new recipe with the following parameters:
-# id: id of the recipe. Must be in resource location format. It's optional, if null is passed a random id is generated
 # result: result of the recipe
 # requiredPower: altar power required to perform the recipe
 # hatBonus: how many additional brews to give to a player that has is wearing a Babas' hat or Witch hat 
@@ -37,7 +36,11 @@ Kettle.isHeatSource(IBlockState state)
 # dimension: dimension id. If null, the recipe is valid in any dimension. Otherwise, the recipe can be performed only in the specified dimension. Use the command `/forge dimensions` for a list of your registered dimensions and their IDs
 # isSpecial: if true, adds a paragraph in the Brews and Infusions book for a small description, editable with lang files. Set to false if you do not intend to add a description or if you're using Patchouli documentation shipped with Witchery: Companion
 # inputs: inputs of the recipes. If the list is longer than 6 elements, only the first six will be considered. An array can be passed as well
-registerRecipe(String id, IItemStack result, float requiredPower, int hatBonus, String familiarPower, Integer dimension, boolean isSpecial, IIngredient... inputs)
+registerRecipe(IItemStack result, float requiredPower, int hatBonus, String familiarPower, Integer dimension, boolean isSpecial, IIngredient... inputs)
+
+# [void] Removes a Kettle recipe by recipe ID
+# resourceLocation: ID of the recipe to remove
+# removeRecipe(String resourceLocation)
 ```
 
 ## Examples
