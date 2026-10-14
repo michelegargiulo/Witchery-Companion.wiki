@@ -4,6 +4,7 @@ For now, it is not possible to specify new rituals or change existing ones.
 
 ## Requirements
 - This features requires `"Witch's Cauldron - Tweak Enable Crafttweaker Integration"=true` in config file to be enabled. This config defaults to true, as enabling it without using does not alter Witch Cauldron behaviour in any way
+- This features requires `Witch's Cauldron - Fix Custom Recipe Ingredients` in the config file to be enabled (enabled by default). This config fixes an critical bug that prevents ingredients that have no effect in a brew to be accepted by the Witch's Cauldron. Disabling it while using CrT integration might result in inability to craft the custom recipes, unexpected effects and crashes in some cases.
 - Compatibility mode in Witchery: Resurrected config must be enabled for adding/removing recipes
 
 
