@@ -383,14 +383,56 @@ A complete list of the context carried by the rite is shown below:
 # [String] Returns the internal ID of the rite
 RiteContext.getRiteId()
 
-# [String] Returns the internal ID of the rite
-RiteContext.getRiteId()
+# [IWorld] The world where the rite is performed
+RiteContext.getWorld()
 
-# [String] Returns the internal ID of the rite
-RiteContext.getRiteId()
+# [IBlockPos] Position of the circle (the golden chalk in the center)
+RiteContext.getPosition()
 
-# [String] Returns the internal ID of the rite
-RiteContext.getRiteId()
+# [IBlockPos] Location of the ritual, which a sacrifice can change (for example a Bound Waystone). Null if not set
+RiteContext.getLocation()
+
+# [IPlayer] The player that started the rite. Null if the player is offline
+RiteContext.getPlayer()
+
+# [String] UUID of the player that started the rite
+RiteContext.getPlayerUuid()
+
+# [int] Number of witches in the coven of the player that started the rite
+RiteContext.getCovenSize()
+
+# [int] Tick counter of the circle, as W:R passes to the effects of its own rites
+RiteContext.getTicks()
+
+# [long] Unique id of this ritual
+RiteContext.getRitualId()
+
+# [double[]] Area of the rite as [minX, minY, minZ, maxX, maxY, maxZ]
+RiteContext.getBounds()
+
+# [RiteCircle[]] The circles drawn for the rite: glyph block id and size
+RiteContext.getCircles()
+
+# [RiteSacrificedItem[]] The items that were sacrificed, with the position where each was consumed
+RiteContext.getSacrifices()
+
+# [RiteSacrificedItem] The sacrificed item that was given the identifier with identified(...). 
+Null if it was not sacrificed (for example an optional item)
+RiteContext.getSacrifice(String identifier)
+```
+
+## RiteCircle
+You might have notices that some RiteContext methods return RiteCircle objects. Here's what they can provide
+```
+# [String] Registry name of the glyph block, for example witchery:ritual_circle_glyph
+RiteCircle.getGlyph()
+
+# [int] Size of the circle: 1, 2 or 3 (small, medium or large)
+RiteCircle.getSize()
+```
 
 
+## RiteSacrificedItem
+Represents a sacrificed item in RiteContext. Here's what they can provide
+```
 ```
