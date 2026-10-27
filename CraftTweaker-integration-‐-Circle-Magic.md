@@ -435,4 +435,12 @@ RiteCircle.getSize()
 ## RiteSacrificedItem
 Represents a sacrificed item in RiteContext. Here's what they can provide
 ```
+# [IItemStack] The sacrificed item (one unit)
+RiteSacrificedITem.getItem()
+
+# [IBlockPos] Position where the item was consumed
+RiteSacrificedITem.getPosition()
+
+# [long] Numeric key that W:R uses for the item (derived from the identifier string)
+RiteSacrificedITem.getIdentifier()
 ```
