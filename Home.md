@@ -22,6 +22,7 @@ Here you can find information about how to interface with the API Companion prov
 - [Brazier](https://github.com/michelegargiulo/Witchery-Companion/wiki/CraftTweaker-Integration-%E2%80%90-Brazier)
 - [Brew of Erosion](https://github.com/michelegargiulo/Witchery-Companion/wiki/CraftTweaker-Integration-%E2%80%90-Brew-of-Erosion)
 - [Brew of Flowers](https://github.com/michelegargiulo/Witchery-Companion/wiki/CraftTweaker-Integration-%E2%80%90-Brew-of-Flowers-(from-v0.34.1-))
+- [Custom Rites](https://github.com/michelegargiulo/Witchery-Companion/wiki/CraftTweaker-integration-%E2%80%90-Circle-Magic)
 - [Witch's Cauldron](https://github.com/michelegargiulo/Witchery-Companion/wiki/CraftTweaker-Integration-%E2%80%90-Cauldron)
 - [Distillery](https://github.com/michelegargiulo/Witchery-Companion/wiki/CraftTweaker-Integration-%E2%80%90-Distillery)
 - [Flame Imp](https://github.com/michelegargiulo/Witchery-Companion/wiki/CraftTweaker-Integration-%E2%80%90-Flame-Imp)
