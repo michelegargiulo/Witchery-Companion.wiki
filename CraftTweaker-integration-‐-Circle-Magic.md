@@ -101,6 +101,21 @@ CustomRiteBuilder.setEffect(IEventHandler<RiteContext> effect)
 
 # [CustomRiteBuilder] Validates the rite and adds it. Errors are written in the CraftTweaker log
 CustomRiteBuilder.register()
+
+
+# =========================== Book Placement ===========================
+
+# [CustomRiteBuilder] Places the rite right after another rite in the books of W:R, in the same section. 
+# The rite is a W:R or a custom rite, for example \"witchery:light_infusion\" (\"witchery:\" can be omitted). 
+# Without insertAfter and setSection, the rite is added at the end of all the rites, in its own section
+# NOTE: it is adviced to avoid adding custom sections, as it slightly breaks the UI of the Circle Magic book
+CustomRiteBuilder.insertAfter(String riteId)
+
+# [CustomRiteBuilder] Lists the rite in a section of the books of W:R, after the last rite of that section.
+# Built-in sections, provided by W:R: curse, infusion, nature, protection, setup, summons or transposition 
+# (\"witchery:\" can be omitted). With insertAfter, the rite is placed after that rite and this section 
+# replaces the one of that rite
+CustomRiteBuilder.setSection(String section)
 ```
 
 ## Examples
@@ -371,6 +386,28 @@ CustomRite.create("wctest:multi_circle")
             say(ctx, "[multi_circle] circle " + c.glyph + " size " + c.size);
         }
     })
+    .register();
+
+
+// Placed after an existing rite, in its section
+CustomRite.create("wctest:place_after")
+    .setName("WC Test: After Light Infusion")
+    .setDescription("Listed right after Light Infusion.")
+    .insertAfter("witchery:light_infusion")
+    .addCircle("ritual", 1)
+    .addItem(<minecraft:prismarine_shard>)
+    .setEffect(function(ctx as RiteContext) { say(ctx, "[place_after] fired"); })
+    .register();
+
+
+// Placed at the end of a section
+CustomRite.create("wctest:place_section")
+    .setName("WC Test: End of Curses")
+    .setDescription("Last rite of the curse section.")
+    .setSection("curse")
+    .addCircle("ritual", 1)
+    .addItem(<minecraft:prismarine_crystals>)
+    .setEffect(function(ctx as RiteContext) { say(ctx, "[place_section] fired"); })
     .register();
 ```
 
