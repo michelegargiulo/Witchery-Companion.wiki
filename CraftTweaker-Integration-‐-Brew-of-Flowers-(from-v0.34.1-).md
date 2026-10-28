@@ -1,5 +1,5 @@
 ## Introduction
-The Brew of FlowersCraftTweaker integration allows modpack makers to specify which blockstates are considered flowers by the Brew of Flowers (using the Flowers brew effect) and in which biome each of them can spawn.
+The Brew of Flowers CraftTweaker integration allows modpack makers to specify which blockstates are considered flowers by the Brew of Flowers (using the Flowers brew effect) and in which biome each of them can spawn.
 
 ## Requirements
 This feature requires the config option _Brew of Flowers - Tweak Effect With Crafttweaker_ set to true (enabled by default)
