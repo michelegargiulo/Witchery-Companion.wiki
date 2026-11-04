@@ -1,78 +1,15 @@
-## Introduction
+# Introduction
 The Crafttweaker integration for the Altar allows modpack makers to add, remove or modify the effects of both Altar Boosters and Altar Power Sources.
 See The API - Altar Wiki page for more information about what they are and what they do.
+
+## Requirements
+The `Altar - Tweak Enable Crafttweaker Compat` flag in config must be set to true, otherwise CraftTweaker won't touch the Altar at all. For placed items, there's an additional flag `Placed Items - Tweak Enable Crafttweaker Compat` that needs to be set to true in order for custom placed items to work.
 
 ## Important Note
 Witchery Altar scans for surrounding blocks, looking for ones that are specified as Power Source. The Altar **does not** differentiate between the blockstates of each block. This means that all the blocks that have the same registry name but different meta, will count towards the same limit.
 For example, the altar cannot distinguish the various colors of wool, and will be considered the same block.
 
-## Pre-added blocks
-Witchery adds by itself a few blocks or oredicts that give Altar power. 
-Altar integration proceeds to alter the list of blocks in the following order:
-1. Adding custom blocks first
-2. Adding Witchery pre-added blocks
-3. Applying removals
-Below a list of pre-added blocks in the format <block>, <factor>, <limit>
-```
-# Oredicts
-treeSapling, 4, 20
-logWood, 2, 50
-treeLeaves, 3, 100
-
-# Minecraft
-Grass, 2, 80
-Dirt, 1, 80
-Farmland, 1, 100
-Tall Grass, 3, 50
-Yellow Flower, 4, 30
-Red Flower, 4, 30
-Wheat, 4, 20
-Water, 1, 50
-Red shroom, 3, 20
-Brown shroom, 3, 20
-Cactus, 3, 50
-Reeds, 3, 50
-Pumpkin, 4, 20
-Pumpkin stem, 3, 20
-Brown shroom block, 3, 20
-Red shroom block, 3, 20
-Melon, 4, 20
-Melon stem, 3, 20
-Vine, 2, 50
-Mycelium, 1, 80
-Dragon Egg, 250, 1
-Cocoa, 3, 20
-Carrots, 4, 20
-Potatoes, 4, 20
-
-# Witchery
-Demon Heart, 40, 2
-Belladonna Seeds, 4, 20
-Mandrake Seeds, 4, 20
-Artichoke Seeds, 4, 20
-Snowbell Seeds, 4, 20
-Ember Moss, 4, 20
-Glint Weed, 2, 20
-Empty Critter Snare, 2, 10
-Blood Poppy, 2, 10
-Grassper, 2, 10
-Wispy Cotton, 3, 20
-Infinity Egg, 1000, 1
-Spanish Moss, 3, 20
-Rowan Leaves, 4, 50
-Alder Leaves, 4, 50
-Hawthorn Leaves, 4, 50
-Rowan Log, 3, 100
-Alder Log, 3, 100
-Hawthorn Log, 3, 100
-
-# Generic
-Any block that inherits from BlockCrop, 2, 4
-Any block that inherits from BlockFlower, 2, 4
-```
-
-## Altar Power Sources
-### Usage
+# Altar Power Sources
 ```
 # Import
 import mods.smokeythebandicoot.witcherycompanion.Altar;
@@ -105,7 +42,7 @@ Altar.unregisterWitcheryPowerSource(IOreDictEntry oreDictEntry)
 ```
 
 
-## Altar Boosters
+# Altar Boosters
 ```
 # Import
 import mods.smokeythebandicoot.witcherycompanion.Altar;
@@ -135,7 +72,7 @@ Altar.unregisterAltarBooster(IBlockState state, String boosterType)
 Altar.unregisterAltarBooster(IBlock block, String boosterType)
 ```
 
-## Placed Items
+# Placed Items
 ```
 # Import
 import mods.smokeythebandicoot.witcherycompanion.Altar;
